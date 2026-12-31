@@ -6,7 +6,7 @@ Find commands in a Windows app’s **actual Win32 menu bar**. Invoke reads the w
 
 ## Windows downloads
 
-Sign in to GitHub with access to this repository. Check **Settings > System > About > System type** if you're unsure which file to use.
+Choose the download that matches **Settings > System > About > System type**. No GitHub account is required.
 
 | Your PC | Installer | Portable |
 | --- | --- | --- |
@@ -17,7 +17,9 @@ Sign in to GitHub with access to this repository. Check **Settings > System > Ab
 - **Portable:** Extract the ZIP to a folder and run `Invoke.exe`. No setup is required.
 
 The [latest release](https://github.com/rusty-win-tools/Invoke/releases/latest) includes standalone executables and checksums.
-To check a download, compare its `Get-FileHash` result in PowerShell with the entry for that filename in `SHA256SUMS.txt` (portable files) or `MSI-SHA256SUMS.txt` (installers).
+To verify an MSI, ZIP or EXE, open PowerShell in your download folder and run
+`Get-FileHash .\Invoke-windows-x64.msi -Algorithm SHA256`, replacing the filename with yours.
+Compare the hash with the entry for that filename in `SHA256SUMS.txt` from the same release.
 
 No administrator setup, background service or account is needed.
 
@@ -43,6 +45,16 @@ Invoke checks the window, process identity, menu path, ID and state again before
 The shortcut uses Windows `RegisterHotKey`, not a keyboard hook. **Turn off** releases it and clears the current menu. Closing Invoke releases the shortcut; it does not install an autostart task. The chosen chord, enabled preference and Ready-only filter are stored in `%LOCALAPPDATA%\Invoke\shortcut`. The shell also stores appearance and a single-instance lock in this folder.
 
 Only one menu snapshot is displayed, with a three-minute expiry. A new hotkey request replaces it. No app titles, commands, searches, screenshots or activity logs are saved or transmitted. No clipboard, file contents or user account access is required.
+
+## Worksets and offline guide
+
+Open **Worksets** from the sidebar or press **Ctrl+Alt+J**. Search page names,
+saved worksets and the built-in guide. Press Enter to open the first matching page.
+Choose **Build**, add pages in the order you use them, rearrange the steps and
+save a named workset. Reopen it under **Saved** and choose a step to go there.
+Press **Ctrl+Alt+J** again to pick up at the next step. A step changes the view;
+it never automatically runs a command. Up to 24 worksets are stored locally in
+`worksets.txt` alongside appearance settings.
 
 ## Build and tests
 
